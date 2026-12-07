@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#060f16">
+<meta name="format-detection" content="telephone=no">
+<title>灰灰28开奖</title>
+<style>
+:root{
+  color-scheme:dark;
+
+  /* ===== 基色（对齐 style.css） ===== */
+  --bg-main:#060f16;
+  --text-main:#f2f7fa;
+  --text-sub:#c3d3dd;
+  --text-light-sub:#67e8f9;
+  --text-dim:rgba(210,228,238,.82);
+  --text-white:#ffffff;
+  --btn-text:#ffffff;
+  --accent:#22d3ee;
+  --accent-light:#67e8f9;
+  --mint:#34d399;
+  --grad:linear-gradient(135deg,#3b82f6,#06b6d4,#14b8a6,#34d399);
+  --btn-grad:linear-gradient(180deg,#06b6d4,#14b8a6);
+
+  --spring:cubic-bezier(.22,1,.36,1);
+  --ease-enter:cubic-bezier(.25,.72,.2,1);
+
+  /* ===== 玻璃拟态 ===== */
+  --glass-blur:8px;
+  --glass-sat:120%;
+  --glass-bg:rgba(24,52,70,.70);
+  --glass-bg-deep:rgba(20,46,62,.78);
+  --glass-border:transparent;
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.62),
+                    inset 0 2px 3px rgba(255,255,255,.28),
+                    inset 1px 0 0 rgba(255,255,255,.16),
+                    inset -1px 0 0 rgba(255,255,255,.08),
+                    inset 0 -6px 14px rgba(6,24,40,.42);
+  --glass-shadow:0 16px 34px rgba(4,16,28,.55),
+                 0 6px 14px rgba(4,16,28,.42),
+                 0 2px 4px rgba(4,16,28,.30);
+
+  --lgb:rgba(34,211,238,.20);
+  --lgbs:rgba(34,211,238,.10);
+  --white-a5:rgba(255,255,255,.045);
+  --white-a10:rgba(255,255,255,.085);
+  --white-a18:rgba(255,255,255,.14);
+  --white-a25:rgba(255,255,255,.16);
+  --lgr:26px;
+
+  --pink-a16:rgba(34,211,238,.10);
+  --pink-a24:rgba(34,211,238,.18);
+  --pink-a40:rgba(34,211,238,.30);
+
+  --red:#f87171;
+  --green:#34d399;
+  --amber:#fbbf24;
+
+  --sc-ratio:1.1;
+  --sc-ball:clamp(34px,calc((100vw - 174px)/4.1),78px);
+  --sc-sum-size:calc(var(--sc-ball)*var(--sc-ratio));
+  --sc-ball-font:calc(var(--sc-ball)*.46);
+  --sc-sum-font:calc(var(--sc-ball-font)*1.12);
+  --sc-face-h:max(150px,calc(var(--sc-sum-size)*2.1));
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;touch-action:manipulation}
+html,body{width:100%;height:100%;overflow-x:hidden;overscroll-behavior-y:contain}
+body{
+  background:
+    radial-gradient(120% 90% at 12% -8%,rgba(59,130,246,.10) 0,transparent 55%),
+    radial-gradient(100% 80% at 100% 0,rgba(6,182,212,.08) 0,transparent 52%),
+    radial-gradient(120% 100% at 0% 100%,rgba(20,184,166,.07) 0,transparent 55%),
+    radial-gradient(110% 90% at 100% 100%,rgba(52,211,153,.05) 0,transparent 55%),
+    linear-gradient(135deg,#06121a 0%,#040d13 40%,#060f11 100%),
+    var(--bg-main);
+  color:var(--text-main);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"PingFang SC",Helvetica,Arial,sans-serif;
+  overflow:hidden;
+}
+button{-webkit-appearance:none;appearance:none;border:none;background:none;font-family:inherit;cursor:pointer}
+*:focus{outline:none}
+*{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar{display:none;width:0;height:0}
+
+.viewport{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none}
+.app{
+  max-width:600px;margin:0 auto;width:100%;overflow-x:hidden;
+  transform:translateZ(0);will-change:transform;contain:paint;
+  padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+}
+
+/* ============ 通用玻璃卡 ============ */
+.dashboard,.action-bar,.pred-wrap,.tabs,.st-card,.z-wrap{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:var(--lgr);
+  box-shadow:var(--glass-highlight),var(--glass-shadow);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  margin-bottom:12px;
+}
+
+/* ============ 顶部仪表盘 ============ */
+.dashboard{padding:18px 16px}
+.db-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.db-logo{font-size:15px;font-weight:800;color:var(--text-main);letter-spacing:.5px;white-space:nowrap}
+.db-logo span{
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.db-qh{font-size:13px;color:var(--text-sub);font-weight:600;display:flex;align-items:baseline;gap:5px;white-space:nowrap;flex:1;justify-content:flex-end}
+.db-qh b{font-size:17px;color:var(--accent-light);font-variant-numeric:tabular-nums;font-weight:800}
+
+.db-btn{
+  background:var(--btn-grad);
+  border:1px solid rgba(255,255,255,.28);
+  color:var(--btn-text);
+  font-size:13px;font-weight:650;
+  padding:8px 18px;border-radius:999px;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.40),
+             inset 0 -2px 6px rgba(8,30,50,.24),
+             0 6px 16px rgba(4,16,28,.40);
+  transition:transform 400ms var(--spring),opacity .25s ease,box-shadow .25s ease;
+}
+.db-btn:active{transform:scale(.94);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 2px 6px rgba(4,16,28,.30)}
+.db-btn.busy{opacity:.55;pointer-events:none}
+
+.db-timer-wrap{
+  background:var(--white-a5);
+  border:1px solid var(--white-a10);
+  border-radius:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  padding:16px;margin-bottom:16px;text-align:center;
+}
+.db-next{font-size:12px;color:var(--text-sub);margin-bottom:10px;letter-spacing:.3px}
+.db-next span{color:var(--accent-light);font-weight:700;margin-left:4px;font-variant-numeric:tabular-nums}
+.db-timer{display:flex;justify-content:center;align-items:center;gap:6px}
+.t-box{
+  background:linear-gradient(180deg,rgba(34,211,238,.16),rgba(34,211,238,.05));
+  border:1px solid var(--pink-a24);
+  border-radius:12px;width:34px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:800;color:var(--accent-light);
+  font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 14px rgba(4,16,28,.30);
+}
+.t-colon{font-size:19px;font-weight:800;color:var(--accent-light);opacity:.6;margin-bottom:5px}
+
+.db-result{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;min-height:36px}
+.res-num{
+  width:36px;height:36px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;
+  border:1px solid rgba(255,255,255,.16);
+}
+.res-num.n1{
+  background:linear-gradient(135deg,#3b82f6,#06b6d4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 4px 12px rgba(4,16,28,.35);
+}
+.res-num.sum{
+  background:linear-gradient(135deg,#f87171,#b91c1c);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 4px 12px rgba(4,16,28,.35);
+}
+.res-op{color:var(--text-white);font-size:13px;font-weight:700;margin:0 1px}
+.res-tag{
+  padding:4px 12px;border-radius:999px;
+  font-size:13px;font-weight:650;color:var(--btn-text);
+  background:var(--btn-grad);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 4px 14px rgba(4,16,28,.34);
+}
+
+.action-bar{
+  display:flex;gap:10px;
+  padding:10px;
+}
+.ab-btn{
+  flex:1;min-width:0;height:46px;border-radius:999px;
+  padding:0 16px;
+  font-size:15px;font-weight:700;letter-spacing:1px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform 420ms var(--spring),background .28s ease,opacity .28s ease,box-shadow .28s ease;
+}
+.ab-btn:active{transform:scale(.97)}
+.ab-btn.primary{
+  background:var(--btn-grad);
+  border:1px solid rgba(255,255,255,.28);
+  color:var(--btn-text);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.40),
+             inset 0 -2px 6px rgba(8,30,50,.24),
+             0 6px 16px rgba(4,16,28,.40);
+}
+.ab-btn.maint{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.10);
+  color:#8d9aa5;
+  cursor:not-allowed;
+}
+.ab-btn.maint:active{transform:none}
+.ab-btn.maint em{
+  font-style:normal;font-size:11px;font-weight:700;
+  color:var(--accent-light);background:rgba(34,211,238,.14);
+  border:1px solid rgba(34,211,238,.28);
+  padding:1px 7px;border-radius:999px;letter-spacing:0;
+}
+
+/* ============ 预测区 ============ */
+.pred-wrap{padding:15px}
+.pred-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:13px;padding-bottom:11px;
+  border-bottom:1px solid var(--white-a10);
+}
+.pred-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px}
+.pred-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);flex-shrink:0}
+.pred-sub{font-size:11px;color:var(--text-dim);text-align:right}
+
+.pred-maint{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:28px 10px;border-radius:18px;
+  border:1px dashed var(--pink-a40);
+  background:linear-gradient(135deg,rgba(34,211,238,.05),rgba(34,211,238,.02));
+}
+.pm-icon{font-size:22px;line-height:1;opacity:.75}
+.pm-text{font-size:14px;font-weight:800;letter-spacing:2px;color:var(--accent-light)}
+.pm-sub{font-size:11px;color:var(--text-dim)}
+
+/* ============ 标签页 ============ */
+.tabs{
+  display:flex;gap:6px;padding:5px;border-radius:999px;
+}
+.tab{
+  flex:1;padding:9px 0;border-radius:999px;border:1px solid transparent;
+  background:transparent;color:var(--text-sub);
+  font-size:13px;font-weight:600;letter-spacing:.5px;text-align:center;
+  transition:color .35s ease,background .35s ease,box-shadow .35s ease,transform .35s var(--spring);
+}
+.tab.active{
+  background:linear-gradient(135deg,rgba(59,130,246,.20),rgba(34,211,238,.20));
+  border-color:var(--pink-a24);
+  color:var(--accent-light);font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 14px rgba(4,16,28,.30);
+}
+.tab:active{transform:scale(.98)}
+
+.page{display:none}
+.page.active{display:block}
+.page.active.anim{animation:fade .3s var(--ease-enter)}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* ============ 列表 ============ */
+.list{display:flex;flex-direction:column;gap:6px;transform:translateZ(0);contain:layout paint}
+.row{
+  background:var(--white-a5);
+  border:1px solid var(--white-a10);
+  border-radius:16px;
+  padding:8px 10px;
+  display:grid;grid-template-columns:56px 1fr 46px 58px;
+  align-items:center;justify-items:center;gap:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 16px rgba(4,16,28,.30);
+  transition:border-color .3s ease,background .3s ease;
+}
+.row.new{
+  border-color:var(--pink-a40);
+  background:linear-gradient(90deg,rgba(34,211,238,.18),rgba(20,46,62,.86));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 18px rgba(4,16,28,.34);
+}
+.r-left{display:flex;flex-direction:column;gap:1px;width:100%;flex-shrink:0;justify-self:start;align-items:flex-start}
+.qh{font-size:10.5px;font-weight:700;color:var(--accent-light);font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.time{font-size:8.5px;color:var(--text-dim)}
+.r-mid{display:flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0}
+.ball{
+  width:24px;height:24px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;line-height:1;flex:0 0 auto;font-weight:800;
+  background:linear-gradient(180deg,rgba(34,211,238,.16),rgba(255,255,255,.03));
+  border:1px solid var(--pink-a24);
+  color:#fff;
+  font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+}
+.plus{color:var(--text-white);font-size:9px;margin:0 1px;font-weight:700}
+.r-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sum-val{
+  font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;
+  color:#fff;width:28px;text-align:center;display:inline-block;
+}
+.tags{display:flex;gap:4px;width:52px;justify-content:center}
+.tag{
+  font-size:12px;font-weight:700;padding:1px 5px;border-radius:7px;
+  color:var(--text-sub);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);line-height:1.4;
+}
+.tag.big{color:#f87171;background:rgba(248,113,113,.18);border-color:rgba(248,113,113,.30)}
+.tag.small{color:var(--accent-light);background:rgba(34,211,238,.16);border-color:rgba(34,211,238,.30)}
+.tag.odd{color:#fbbf24;background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.30)}
+.tag.even{color:#34d399;background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.30)}
+
+/* ============ 统计卡 ============ */
+.st-card{padding:14px 15px}
+.st-title{
+  font-size:12px;font-weight:700;color:var(--text-main);
+  margin-bottom:12px;display:flex;align-items:center;gap:7px;letter-spacing:.3px;
+}
+.st-title::before{
+  content:"";width:3px;height:13px;border-radius:2px;
+  background:var(--grad);
+}
+.omiss-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:2px 0}
+.om-item{
+  border-radius:12px;padding:9px 2px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+.om-item b{font-size:17px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.om-item span{font-size:9.5px;font-weight:700}
+.om-item em{font-style:normal;font-size:8px;opacity:.8}
+.om-note{font-size:9.5px;color:var(--text-dim);margin-top:10px;line-height:1.5}
+
+.pie-row{display:flex;align-items:center;justify-content:space-around;padding:8px 0 12px}
+.pie-chart{
+  width:74px;height:74px;border-radius:50%;position:relative;flex-shrink:0;
+  box-shadow:0 8px 24px rgba(4,16,28,.38);
+}
+.pie-labels{display:flex;flex-direction:column;gap:10px}
+.pl-item{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-sub)}
+.pl-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.pl-val{margin-left:auto;font-weight:700;color:var(--text-main);font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
+.pl-pct{font-size:10px;color:var(--text-dim);margin-left:2px}
+
+.lc-wrap{width:100%;display:block}
+.lc-axis{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:var(--text-dim);margin-top:4px}
+.lc-legend{display:flex;gap:12px;align-items:center;font-size:9.5px;color:var(--text-sub);margin-top:8px;flex-wrap:wrap}
+.lc-legend i{font-style:normal;display:flex;align-items:center;gap:4px}
+.lc-legend i b{width:9px;height:9px;border-radius:2px;display:inline-block}
+.lc-legend i.big b{background:#f87171}
+.lc-legend i.small b{background:#22D3EE}
+.lc-legend i.base{color:#fbbf24}
+.lc-legend i.base b{width:14px;height:0;border-top:2px dashed #fbbf24;border-radius:0}
+
+/* ============ 咪牌 ============ */
+body.mipai-mode .viewport{display:none}
+.mipai{
+  position:fixed;inset:0;z-index:1200;
+  display:none;align-items:center;justify-content:center;
+  padding:12px;
+  padding-top:calc(12px + env(safe-area-inset-top));
+  padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(120% 90% at 12% -8%,rgba(59,130,246,.10) 0,transparent 55%),
+    radial-gradient(100% 80% at 100% 0,rgba(6,182,212,.08) 0,transparent 52%),
+    linear-gradient(135deg,#06121a 0%,#040d13 40%,#060f11 100%),
+    var(--bg-main);
+  overflow:hidden;
+}
+.mipai.open{display:flex}
+.mipai-card{
+  position:relative;width:100%;max-width:520px;min-width:0;max-height:100%;
+  overflow:hidden;display:flex;flex-direction:column;
+  border-radius:28px;
+  background:linear-gradient(180deg,rgba(24,52,70,.97) 0%,rgba(12,32,44,.985) 100%);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-highlight),0 24px 64px rgba(4,16,28,.55);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+}
+.mipai-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;background:rgba(34,211,238,.06);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  color:var(--accent-light);flex:none;
+}
+.back-btn,.all-btn{
+  background:none;border:none;font-family:inherit;
+  font-size:14px;font-weight:650;color:var(--accent-light);
+  padding:4px 6px;border-radius:8px;
+  transition:opacity .25s ease,transform .4s var(--spring);
+}
+.back-btn:active,.all-btn:active{opacity:.6;transform:scale(.96)}
+.mipai-title{
+  font-size:18px;font-weight:800;letter-spacing:2px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.mipai-body{padding:20px 20px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+.sc-banner{text-align:center;margin-bottom:14px}
+.sc-banner-title{
+  font-size:25px;font-weight:900;letter-spacing:4px;margin-bottom:10px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.sc-banner-sub{
+  display:inline-block;background:rgba(34,211,238,.16);
+  border:1px solid var(--pink-a40);color:var(--accent-light);
+  padding:4px 20px;border-radius:999px;font-size:14px;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 16px rgba(4,16,28,.38);
+}
+.sc-banner-sub span{color:#eaf9fd;margin:0 3px;font-variant-numeric:tabular-nums}
+
+.sc-container{
+  background:rgba(0,0,0,.30);
+  border:2px dashed var(--pink-a40);
+  border-radius:20px;padding:0;position:relative;overflow:hidden;
+}
+.sc-face{
+  position:relative;width:100%;height:var(--sc-face-h);overflow:hidden;
+  border-radius:18px;
+  background:linear-gradient(160deg,#173a4a,#0f2a37 62%,#0a1e28);
+  box-shadow:inset 0 6px 18px rgba(0,0,0,.45);
+}
+.sc-val{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;
+  font-size:22px;font-weight:900;color:#edf8fc;
+  font-variant-numeric:tabular-nums;gap:3px;
+}
+.sc-num{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:var(--sc-ball);height:var(--sc-ball);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#7dd3fc,#0e7490 78%);
+  color:#fff;font-size:var(--sc-ball-font);font-weight:900;line-height:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 4px 12px rgba(4,16,28,.40);
+  margin:0 2px;
+}
+.sc-sum{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:var(--sc-sum-size);height:var(--sc-sum-size);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fca5a5,#b91c1c 78%);
+  color:#fff;font-size:var(--sc-sum-font);font-weight:900;line-height:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 4px 14px rgba(4,16,28,.42);
+  margin:0 2px;
+}
+.sc-op{flex:0 0 auto;color:#a9c4d1;font-size:18px;font-weight:900;margin:0 1px}
+.sc-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;touch-action:none;cursor:crosshair;
+  border-radius:18px;
+}
+.sc-lock{
+  position:absolute;inset:0;
+  display:none;align-items:center;justify-content:center;flex-direction:column;
+  background:rgba(6,20,28,.86);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  color:var(--accent-light);font-size:14px;font-weight:800;z-index:6;gap:4px;letter-spacing:2px;
+  border-radius:18px;
+}
+.sc-lock b{font-size:20px;color:#f2f7fa;font-variant-numeric:tabular-nums}
+
+.mipai-footer{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:rgba(34,211,238,.14);
+  border-top:1px solid var(--pink-a24);
+  color:var(--text-main);padding:14px 12px;
+  font-size:14px;font-weight:600;flex:none;
+}
+.mf-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-text span{color:var(--accent-light);font-size:17px;font-variant-numeric:tabular-nums;margin:0 2px;display:inline-block;font-weight:800}
+#mfTimer{min-width:52px;text-align:center}
+.mf-refresh{
+  background:var(--btn-grad);border:1px solid rgba(255,255,255,.28);
+  color:var(--btn-text);padding:8px 18px;border-radius:999px;
+  font-family:inherit;font-size:13px;font-weight:650;
+  margin-left:8px;flex-shrink:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.40),0 6px 18px rgba(4,16,28,.36);
+  transition:transform .4s var(--spring);
+}
+.mf-refresh:active{transform:scale(.94)}
+
+@media(max-width:380px){
+  .app{padding-left:10px;padding-right:10px}
+  .t-box{width:30px;height:40px;font-size:20px;border-radius:10px}
+  .res-num{width:32px;height:32px;font-size:15px;border-radius:11px}
+  .ball{width:22px;height:22px;font-size:11px;border-radius:7px}
+  .row{grid-template-columns:50px 1fr 40px 52px;padding:7px 8px;gap:6px}
+  .sc-val{font-size:18px}
+  .db-logo{font-size:14px}
+  .db-qh{font-size:12px}
+  .db-qh b{font-size:15px}
+  .db-btn{padding:7px 14px;font-size:12.5px}
+  .ab-btn{font-size:14px;height:44px;padding:0 12px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .dashboard,.action-bar,.pred-wrap,.tabs,.st-card,.mipai-card,.z-wrap{background:rgba(14,28,38,.97)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+html,body,.viewport,.mipai-body{scrollbar-width:none!important;-ms-overflow-style:none!important;caret-color:transparent}
+.viewport{overflow-y:auto;overscroll-behavior:none}
+::-webkit-scrollbar{width:0!important;height:0!important;display:none!important;background:transparent!important}
+::-webkit-scrollbar-thumb,::-webkit-scrollbar-track,::-webkit-scrollbar-corner{display:none!important;background:transparent!important;width:0!important;height:0!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.viewport::-webkit-scrollbar,.mipai-body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+html,body,.viewport,.mipai-body{scrollbar-gutter:auto!important}
+*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style:none!important}
+::-webkit-scrollbar,::-webkit-scrollbar:vertical,::-webkit-scrollbar:horizontal,
+::-webkit-scrollbar-button,::-webkit-scrollbar-thumb,::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,::-webkit-scrollbar-corner{
+  display:none!important;width:0!important;height:0!important;
+  background:transparent!important;border:0!important;-webkit-appearance:none!important;
+}
+body,.app,.viewport,.z-wrap{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+::selection{background:transparent}
+
+/* ============ 综合走势卡 ============ */
+.z-wrap{padding:15px}
+.z-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--white-a10)}
+.z-hd{font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.z-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.z-qh{font-size:11px;color:var(--text-dim);font-weight:600}
+.z-qh b{color:var(--accent-light);font-variant-numeric:tabular-nums;font-size:12px}
+.z-badge{
+  font-size:10px;font-weight:800;color:var(--btn-text);
+  background:var(--btn-grad);padding:3px 9px;border-radius:999px;white-space:nowrap;
+  letter-spacing:.2px;border:1px solid rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32);
+}
+.z-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.z-card{
+  background:var(--white-a5);border:1px solid var(--white-a10);
+  border-radius:16px;padding:10px 11px;
+  display:flex;flex-direction:column;gap:6px;min-height:78px;justify-content:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+.z-h{font-size:11px;color:var(--text-sub);font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.z-p{font-style:normal;font-size:9.5px;font-weight:800;color:#34d399;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.3);padding:1px 5px;border-radius:7px;font-variant-numeric:tabular-nums}
+.z-p.warn{color:#fbbf24;background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.36)}
+.z-main{font-size:19px;font-weight:800;color:var(--accent-light);font-variant-numeric:tabular-nums;letter-spacing:.2px;line-height:1.15;word-break:break-all;min-height:22px;display:flex;align-items:center}
+.z-calc{font-size:14px;letter-spacing:1px;font-weight:700;color:var(--accent);display:inline-block}
+.z-calc:after{content:"";animation:zdots 1.2s steps(1) infinite}
+@keyframes zdots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.z-sub{font-size:10px;color:var(--text-dim);line-height:1.45}
+.z-sub:empty{display:none}
+.z-sub b{color:#dceef5;font-weight:700}
+@media (max-width:359px){.z-main{font-size:16px}.z-card{padding:9px}}
+</style>
+</head>
+<body>
+
+<div class="viewport">
+<div class="app">
+
+  <header class="dashboard">
+    <div class="db-top">
+      <div class="db-logo">灰灰<span>28开奖</span></div>
+      <div class="db-qh">第 <b id="curQihao">—</b> 期</div>
+      <button class="db-btn" id="btnRefresh">刷新</button>
+    </div>
+    <div class="db-timer-wrap">
+      <div class="db-next">下一期：<span id="nextQihao">—</span></div>
+      <div class="db-timer">
+        <div class="t-box" id="t-m1">0</div>
+        <div class="t-box" id="t-m2">0</div>
+        <div class="t-colon">:</div>
+        <div class="t-box" id="t-s1">0</div>
+        <div class="t-box" id="t-s2">0</div>
+      </div>
+    </div>
+    <div class="db-result" id="latestResult">
+      <span class="res-op">加载中...</span>
+    </div>
+  </header>
+
+  <div class="action-bar">
+    <button class="ab-btn maint" id="btnSound" disabled>声音<em>维护中</em></button>
+    <button class="ab-btn primary" id="btnMipai">咪牌</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="history">历史开奖</div>
+    <div class="tab" data-tab="stats">数据统计</div>
+  </div>
+
+  <main>
+    <section class="page active" id="page-history">
+      <div class="list" id="flowlist"></div>
+    </section>
+    <section class="page" id="page-stats">
+      <div id="statsBox"></div>
+    </section>
+  </main>
+
+</div>
+</div>
+
+<div class="mipai" id="mipaiPage">
+  <div class="mipai-card">
+    <div class="mipai-bar">
+      <button class="back-btn" id="btnBack">‹ 返回</button>
+      <div class="mipai-title">灰灰28</div>
+      <button class="all-btn" id="btnScratchAll">全部刮开</button>
+    </div>
+    <div class="mipai-body">
+      <div class="sc-banner">
+        <div class="sc-banner-title">刮刮卡</div>
+        <div class="sc-banner-sub">第 <span id="mipaiQh">—</span> 期 开奖</div>
+      </div>
+      <div class="sc-container">
+        <div class="sc-face">
+          <div class="sc-val" id="scVal">— + — + — = —</div>
+          <canvas class="sc-canvas" id="scCanvas"></canvas>
+          <div class="sc-lock" id="scLock"><span>开奖中</span><b id="scLockCd">5</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="mipai-footer">
+      <div class="mf-text">截止第 <span id="mfNextQh">—</span> 期开奖: <span id="mfTimer">00:00</span></div>
+      <button class="mf-refresh" id="btnMfRefresh">刷新</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const _d=c=>String.fromCharCode.apply(null,c);
+const API=_d([104,116,116,112,58,47,47,49,55,50,46,50,52,55,46,49,56,54,46,49,49,58,56,56,48,54,47,97,112,105,47,118,49]);
+const PASS=_d([120,57,75,102,50,109,81,112,55,118,76,119,82,52,106,69]);
+const WIN=172800,PAGE=50,MAXKEEP=6000;
+
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function deriveKey(ts){const msg=new TextEncoder().encode(PASS+"|"+Math.floor(ts/WIN));const dig=await crypto.subtle.digest("SHA-256",msg);return crypto.subtle.importKey("raw",dig.slice(0,16),{name:"AES-CBC"},false,["decrypt"]);}
+async function decryptBody(p){const ct=b64(p.e),iv=b64(p.iv),ts=Number(p.t);for(const cand of[ts,ts-WIN]){try{const key=await deriveKey(cand);const buf=await crypto.subtle.decrypt({name:"AES-CBC",iv},key,ct);return JSON.parse(new TextDecoder().decode(buf));}catch(e){}}throw new Error("decrypt failed");}
+async function api(path,params){const q=new URLSearchParams(params||{}).toString();const url=API+path+(q?"?"+q:"");const res=await fetch(url,{cache:"no-store",headers:{Accept:"application/json"}});if(!res.ok)throw new Error("HTTP "+res.status);const body=await res.json();if(body&&body.e&&body.iv&&body.t)return await decryptBody(body);return body;}
+
+const S={serverOffset:0,timer:null,lastDrawn:null,flow:[],seen:new Set(),expectNew:false,retry:0,fetchTimer:null,miData:null,locked:false,scrollMemo:0,dbDraw:false};
+
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,"0");
+const fmtTime=ts=>{const d=new Date(ts*1000);return pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes());};
+const serverNow=()=>Date.now()/1000+S.serverOffset;
+
+function classify(a,b,c){const s=[a,b,c].sort((x,y)=>x-y);if(s[0]===s[2])return"豹子";if(s[0]+1===s[1]&&s[1]+1===s[2])return"顺子";if(s[0]===s[1]||s[1]===s[2])return"对子";return"杂六";}
+
+async function fetchData(){
+  const t0=Date.now();let d=null;
+  try{d=await api("/results",{category:"jnd",page:1,pageSize:PAGE,predictCol:1});}catch(e){return{ok:false};}
+  if(!d)return{ok:false};
+  const data=d.data||{};const list=data.list||[];
+  if(data.timer&&typeof data.timer.serverTime==="number"){
+    S.timer=data.timer;const rtt=(Date.now()-t0)/2000;
+    S.serverOffset=data.timer.serverTime+rtt-Date.now()/1000;
+  }
+  const drawn=list.filter(x=>x.stamp>0).map(x=>({qihao:x.qihao,stamp:x.stamp,a:x.yq,b:x.eq,c:x.sq,sum:x.number})).sort((x,y)=>y.qihao-x.qihao);
+  drawn.forEach(r=>{if(!S.seen.has(r.qihao)){S.seen.add(r.qihao);S.flow.push(r);}});
+  S.flow.sort((x,y)=>y.qihao-x.qihao);
+  if(S.flow.length>MAXKEEP)S.flow=S.flow.slice(0,MAXKEEP);
+  let gotNew=false;
+  if(drawn.length){const newest=drawn[0].qihao;if(newest!==S.lastDrawn){if(S.lastDrawn!==null)gotNew=true;S.lastDrawn=newest;}}
+  renderAll();
+  if($("#mipaiPage").classList.contains("open")&&S.flow.length&&(!S.miData||S.flow[0].qihao!==S.miData.qihao)){refreshMipai();}
+  return{ok:true,gotNew};
+}
+
+function scheduleNext(){
+  clearTimeout(S.fetchTimer);
+  if(!S.timer||S.timer.isRest){S.fetchTimer=setTimeout(pull,30000);return;}
+  const now=serverNow();let wait=S.timer.nextDrawTime-now;
+  if(wait<=0)wait=4;else wait+=6;
+  if(wait>300)wait=300;
+  S.expectNew=true;
+  S.fetchTimer=setTimeout(pull,wait*1000);
+}
+async function pull(){
+  clearTimeout(S.fetchTimer);
+  const r=await fetchData();
+  if(!r.ok){S.fetchTimer=setTimeout(pull,12000);return;}
+  if(S.expectNew&&!r.gotNew){S.retry++;if(S.retry<=8){S.fetchTimer=setTimeout(pull,5000);return;}}
+  S.retry=0;scheduleNext();
+}
+
+function updateTimers(){
+  if(!S.timer)return;
+  const left=Math.max(0,S.timer.nextDrawTime-serverNow());
+  const mStr=pad(Math.floor(left/60)),sStr=pad(Math.floor(left%60));
+  $("#t-m1").textContent=mStr[0];$("#t-m2").textContent=mStr[1];
+  $("#t-s1").textContent=sStr[0];$("#t-s2").textContent=sStr[1];
+  const showDraw=(S.timer.nextDrawTime-serverNow())<=0;
+  if(showDraw){
+    if(S.dbDraw!==true){
+      S.dbDraw=true;
+      $("#latestResult").innerHTML='<span class="res-op" style="font-size:14px;letter-spacing:1px;font-weight:700;color:#67E8F9">开奖中...</span>';
+    }
+  }else if(S.dbDraw===true){S.dbDraw=false;renderTop();}
+  if($("#mipaiPage").classList.contains("open")){
+    updateLock();
+    $("#mfTimer").textContent=mStr+":"+sStr;
+  }
+}
+setInterval(updateTimers,250);
+
+function renderTop(){
+  if(!S.flow.length)return;
+  const r=S.flow[0];
+  $("#curQihao").textContent=r.qihao;
+  $("#nextQihao").textContent=Number(r.qihao)+1;
+  $("#mfNextQh").textContent=Number(r.qihao)+1;
+  const big=r.sum>=14,odd=r.sum%2===1;
+  $("#latestResult").innerHTML='<div class="res-num n1">'+r.a+'</div><span class="res-op">+</span><div class="res-num n1">'+r.b+'</div><span class="res-op">+</span><div class="res-num n1">'+r.c+'</div><span class="res-op">=</span><div class="res-num sum">'+r.sum+'</div><div class="res-tag" style="margin-left:6px">'+(big?'大':'小')+'</div><div class="res-tag">'+(odd?'单':'双')+'</div>';
+}
+
+function renderList(){
+  const box=$("#flowlist");
+  const sig=S.flow.slice(0,60).map(r=>r.qihao+"|"+r.stamp).join(",");
+  if(box.dataset.sig===sig)return;box.dataset.sig=sig;
+  if(!S.flow.length){box.innerHTML='<div style="text-align:center;color:#c3d3dd;padding:24px;font-size:13px">暂无数据</div>';return;}
+  box.innerHTML=S.flow.slice(0,60).map((r,i)=>{
+    const big=r.sum>=14,odd=r.sum%2===1;
+    return '<div class="row'+(i===0?' new':'')+'"><div class="r-left"><div class="qh">'+r.qihao+'</div><div class="time">'+fmtTime(r.stamp)+'</div></div><div class="r-mid"><div class="ball">'+r.a+'</div><span class="plus">+</span><div class="ball">'+r.b+'</div><span class="plus">+</span><div class="ball">'+r.c+'</div><span class="plus">=</span></div><div class="r-right"><div class="sum-val">'+r.sum+'</div><div class="tags"><span class="tag '+(big?'big':'small')+'">'+(big?'大':'小')+'</span><span class="tag '+(odd?'odd':'even')+'">'+(odd?'单':'双')+'</span></div></div></div>';
+  }).join('');
+}
+
+function pieChart(pctA,pctB,colorA,colorB){
+  const a=Math.round(pctA*360/100);
+  return '<div class="pie-chart" style="background:conic-gradient('+colorA+' 0deg '+a+'deg, '+colorB+' '+a+'deg 360deg)"></div>';
+}
+
+function trendChart(series){
+  const W=340,H=130,pl=8,pr=8,pt=12,pb=16;
+  const MAXV=27;
+  const n=series.length;
+  const X=i=>pl+(n>1?i*(W-pl-pr)/(n-1):0);
+  const Y=v=>pt+(H-pt-pb)*(1-v/MAXV);
+  const line=series.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
+  const baseY=Y(14).toFixed(1);
+  const dots=series.map((v,i)=>{
+    const c=v>=14?"#f87171":"#22D3EE";
+    return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="2.4" fill="'+c+'"/>';
+  }).join("");
+  return '<svg class="lc-wrap" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+
+    '<line x1="'+pl+'" y1="'+baseY+'" x2="'+(W-pr)+'" y2="'+baseY+'" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="4 3" opacity=".85"/>'+
+    '<polyline points="'+line+'" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>'+
+    dots+
+  '</svg>';
+}
+
+function renderStats(){
+  const list=S.flow.slice(0,50);if(!list.length)return;
+  const n=list.length;
+  let bigN=0,oddN=0;
+  for(const r of list){
+    if(r.sum>=14)bigN++;if(r.sum%2===1)oddN++;
+  }
+  const smallN=n-bigN,evenN=n-oddN;
+  const bpB=(bigN/n*100).toFixed(1),bpS=(smallN/n*100).toFixed(1);
+  const bpOdd=(oddN/n*100).toFixed(1),bpEven=(evenN/n*100).toFixed(1);
+
+  const CATS=[
+    {key:"豹子",test:r=>classify(r.a,r.b,r.c)==="豹子"},
+    {key:"顺子",test:r=>classify(r.a,r.b,r.c)==="顺子"},
+    {key:"对子",test:r=>classify(r.a,r.b,r.c)==="对子"},
+    {key:"极大",test:r=>r.sum>=22},
+    {key:"极小",test:r=>r.sum<=5}
+  ];
+  const omit=cat=>{for(let i=0;i<list.length;i++){if(cat.test(list[i]))return i;}return 50;};
+  const omItems=CATS.map(cat=>{
+    const miss=omit(cat);const alpha=miss===0?0.12:(0.12+0.88*Math.min(miss,50)/50);
+    const fg=alpha>0.45?'#fff':'#DDF5FB';
+    return '<div class="om-item" style="background:rgba(34,211,238,'+alpha.toFixed(2)+');color:'+fg+'"><b>'+miss+'</b><span>'+cat.key+'</span><em>'+(miss===0?'本期已开':'期未开')+'</em></div>';
+  }).join('');
+    $("#statsBox").innerHTML=
+    '<div class="st-card"><div class="st-title">遗漏统计 (豹子/顺子/对子/极大/极小)</div><div class="omiss-grid">'+omItems+'</div><div class="om-note">数字为该类别连续未开期数，本期开出记 0，封顶 50；颜色越深代表遗漏越久。</div></div>'+
+    '<div class="st-card"><div class="st-title">大小比例</div><div class="pie-row">'+pieChart(bigN/n*100,smallN/n*100,'#f87171','#22D3EE')+
+      '<div class="pie-labels">'+
+        '<div class="pl-item"><span class="pl-dot" style="background:#f87171;color:#f87171"></span>大<span class="pl-val">'+bigN+'次</span><span class="pl-pct">'+bpB+'%</span></div>'+
+        '<div class="pl-item"><span class="pl-dot" style="background:#22D3EE;color:#22D3EE"></span>小<span class="pl-val">'+smallN+'次</span><span class="pl-pct">'+bpS+'%</span></div>'+
+      '</div></div></div>'+
+    '<div class="st-card"><div class="st-title">单双比例</div><div class="pie-row">'+pieChart(oddN/n*100,evenN/n*100,'#fbbf24','#34d399')+
+      '<div class="pie-labels">'+
+        '<div class="pl-item"><span class="pl-dot" style="background:#fbbf24;color:#fbbf24"></span>单<span class="pl-val">'+oddN+'次</span><span class="pl-pct">'+bpOdd+'%</span></div>'+
+        '<div class="pl-item"><span class="pl-dot" style="background:#34d399;color:#34d399"></span>双<span class="pl-val">'+evenN+'次</span><span class="pl-pct">'+bpEven+'%</span></div>'+
+      '</div></div></div>'+
+    '<div class="st-card"><div class="st-title">和值走势 (近50期 · 14为界)</div>'+
+      trendChart(S.flow.slice(0,50).reverse().map(r=>r.sum))+
+      '<div class="lc-axis"><span>较早</span><span style="color:#fbbf24">基准线 14</span><span>最新</span></div>'+
+      '<div class="lc-legend"><i class="big"><b></b>大(≥14)</i><i class="small"><b></b>小(<14)</i><i class="base"><b></b>14分界</i></div>'+
+    '</div>';
+}
+
+function renderAll(){renderTop();renderList();renderStats();}
+
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const t=btn.dataset.tab;
+    document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
+    document.querySelectorAll(".page").forEach(p=>{
+      const on=p.id==="page-"+t;
+      p.classList.toggle("active",on);
+      if(on){p.classList.add("anim");setTimeout(()=>p.classList.remove("anim"),320);}
+    });
+    if(t==="stats")renderStats();
+  });
+});
+
+let SC=null;
+function refreshMipai(){
+  if(!S.flow.length)return;
+  S.miData=S.flow[0];
+  $("#mipaiQh").textContent=S.miData.qihao;
+  $("#scVal").innerHTML='<span class="sc-num">'+S.miData.a+'</span><span class="sc-op">+</span><span class="sc-num">'+S.miData.b+'</span><span class="sc-op">+</span><span class="sc-num">'+S.miData.c+'</span><span class="sc-op">=</span><span class="sc-sum">'+S.miData.sum+'</span>';
+  initSingleCanvas();updateLock();updateTimers();
+}
+
+function openMipai(){
+  if(!S.flow[0])return;
+  const v=$(".viewport");
+  S.scrollMemo=v?v.scrollTop:0;
+  document.body.classList.add("mipai-mode");
+  $("#mipaiPage").classList.add("open");
+  S.wasLocked=null;
+  refreshMipai();
+}
+function closeMipai(){
+  $("#mipaiPage").classList.remove("open");
+  document.body.classList.remove("mipai-mode");
+  const v=$(".viewport");
+  if(v){
+    const top=S.scrollMemo||0;
+    requestAnimationFrame(()=>{v.scrollTop=top;});
+  }
+}
+
+function updateLock(){
+  if(!S.miData)return;
+  const now=serverNow();
+  const locked=!!S.timer&&(S.timer.nextDrawTime-now)<=0;
+  const canvas=$("#scCanvas"),overlay=$("#scLock"),cd=$("#scLockCd");
+  if(locked){canvas.style.pointerEvents="none";overlay.style.display="flex";cd.style.display="none";}
+  else{canvas.style.pointerEvents="auto";overlay.style.display="none";}
+
+  if(locked!==S.wasLocked){
+    S.wasLocked=locked;
+    S.locked=locked;
+    initSingleCanvas();
+  }
+}
+
+function initSingleCanvas(){
+  S.locked = !!S.timer && (S.timer.nextDrawTime - serverNow()) <= 0;
+
+  const face=document.querySelector(".sc-face"),canvas=$("#scCanvas");
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const rect=face.getBoundingClientRect();
+  const w=Math.max(140,Math.round(rect.width)),h=Math.max(140,Math.round(rect.height));
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  canvas.style.transition="none";
+  canvas.style.opacity="1";canvas.style.display="block";
+  const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  const g=ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,"#5A7B8A");g.addColorStop(.5,"#33525F");g.addColorStop(1,"#5A7B8A");
+  ctx.fillStyle=g;
+  ctx.beginPath();
+  const r=18;
+  ctx.moveTo(r,0);
+  ctx.lineTo(w-r,0);
+  ctx.arcTo(w,0,w,r,r);
+  ctx.lineTo(w,h-r);
+  ctx.arcTo(w,h,w-r,h,r);
+  ctx.lineTo(r,h);
+  ctx.arcTo(0,h,0,h-r,r);
+  ctx.lineTo(0,r);
+  ctx.arcTo(0,0,r,0,r);
+  ctx.closePath();
+  ctx.fill();
+
+  if(!S.locked){
+    ctx.fillStyle="#D3EAF2";ctx.font="800 16px -apple-system,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("刮开查看开奖",w/2,h/2);
+  }
+
+  SC={canvas,ctx,w,h,prev:null,pts:[],drawing:false,done:false,lastCheck:0,activeId:null};
+}
+
+(function bindScratchOnce(){
+  const canvas=$("#scCanvas");
+  const pos=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*(SC?SC.w/r.width:1),y:(e.clientY-r.top)*(SC?SC.h/r.height:1)};};
+  const stamp=(ctx,p)=>{ctx.globalCompositeOperation="destination-out";ctx.beginPath();ctx.arc(p.x,p.y,17,0,Math.PI*2);ctx.fill();};
+  canvas.addEventListener("pointerdown",e=>{
+    if(S.locked||!SC||SC.done)return;
+    if(SC.drawing&&SC.activeId!==null&&SC.activeId!==e.pointerId)return;
+    e.preventDefault();SC.activeId=e.pointerId;SC.drawing=true;
+    const p=pos(e);SC.prev=p;SC.pts=[p];
+    SC.ctx.globalCompositeOperation="destination-out";SC.ctx.lineWidth=34;SC.ctx.lineCap="round";SC.ctx.lineJoin="round";
+    stamp(SC.ctx,p);
+    try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+  },{passive:false});
+  canvas.addEventListener("pointermove",e=>{
+    if(!SC||!SC.drawing||SC.done)return;
+    if(SC.activeId!==null&&e.pointerId!==SC.activeId)return;
+    e.preventDefault();const p=pos(e),ctx=SC.ctx;
+    let evs=[];try{evs=e.getCoalescedEvents&&e.getCoalescedEvents();}catch(_){}
+    if(!evs||!evs.length)evs=[e];
+    const rect=canvas.getBoundingClientRect();
+    for(const ce of evs){
+      const q=evs.length>1?{x:(ce.clientX-rect.left)*(SC.w/rect.width),y:(ce.clientY-rect.top)*(SC.h/rect.height)}:p;
+      SC.pts.push(q);
+    }
+    ctx.globalCompositeOperation="destination-out";ctx.lineWidth=34;ctx.lineCap="round";ctx.lineJoin="round";
+    const pts=SC.pts;
+    if(pts.length>=3){
+      ctx.beginPath();
+      ctx.moveTo((pts[0].x+pts[1].x)/2,(pts[0].y+pts[1].y)/2);
+      for(let i=1;i<pts.length-1;i++){
+        const mx=(pts[i].x+pts[i+1].x)/2,my=(pts[i].y+pts[i+1].y)/2;
+        ctx.quadraticCurveTo(pts[i].x,pts[i].y,mx,my);
+      }
+      ctx.stroke();
+      SC.prev=pts[pts.length-1];
+    }else{
+      ctx.beginPath();ctx.moveTo(SC.prev.x,SC.prev.y);ctx.lineTo(p.x,p.y);ctx.stroke();SC.prev=p;
+    }
+    SC.pts=SC.pts.slice(-2);
+  },{passive:false});
+  const onUp=e=>{if(SC&&SC.drawing&&(e.pointerId===SC.activeId||SC.activeId===null)){SC.drawing=false;SC.activeId=null;SC.pts=[];}};
+  canvas.addEventListener("pointerup",onUp);
+  canvas.addEventListener("pointercancel",onUp);
+  canvas.addEventListener("pointerleave",onUp);
+})();
+
+let resizeTimer=null;
+window.addEventListener("resize",()=>{
+  if(!$("#mipaiPage").classList.contains("open"))return;
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{if(!S.locked)initSingleCanvas();},200);
+});
+
+function revealScratch(){
+  if(!SC||SC.done)return;
+  SC.done=true;
+  const c=SC.canvas;
+  c.style.transition="opacity .35s ease";
+  c.style.opacity="0";
+  setTimeout(()=>{c.style.display="none";},360);
+}
+
+$("#btnRefresh").addEventListener("click",async()=>{
+  const b=$("#btnRefresh");
+  if(b.classList.contains("busy"))return;
+  b.classList.add("busy");
+  clearTimeout(S.fetchTimer);S.expectNew=false;S.retry=0;
+  try{await pull();}catch(e){}
+  setTimeout(()=>b.classList.remove("busy"),400);
+});
+
+$("#btnMipai").addEventListener("click",openMipai);
+$("#btnBack").addEventListener("click",closeMipai);
+$("#btnScratchAll").addEventListener("click",()=>{if(!S.locked)revealScratch();});
+$("#btnMfRefresh").addEventListener("click",refreshMipai);
+
+document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible"){clearTimeout(S.fetchTimer);S.expectNew=false;S.retry=0;pull();}
+});
+
+function enableSilentScroll(el){
+  if(!el||el.dataset.silentScroll)return;
+  const limit=()=>Math.max(0,el.scrollHeight-el.clientHeight);
+  const clamp=v=>v<0?0:(v>limit()?limit():v);
+  let sy=0,st=0,lY=0,lT=0,moved=false,drag=false,v=0,raf=0;
+  const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0;}};
+  const glide=()=>{
+    v*=0.93;
+    if(Math.abs(v)<0.02){stop();return;}
+    const before=el.scrollTop;
+    el.scrollTop=clamp(before+v*16);
+    if(el.scrollTop===before){stop();return;}
+    raf=requestAnimationFrame(glide);
+  };
+  const skip=t=>!!(t&&t.closest&&t.closest(".sc-face"));
+  el.addEventListener("touchstart",e=>{
+    if(e.touches.length!==1||skip(e.target)){drag=false;return;}
+    drag=true;moved=false;stop();v=0;
+    sy=lY=e.touches[0].clientY;st=el.scrollTop;lT=performance.now();
+  },{passive:true});
+  el.addEventListener("touchmove",e=>{
+    if(!drag||e.touches.length!==1)return;
+    const y=e.touches[0].clientY,dy=y-sy;
+    if(!moved){if(Math.abs(dy)<6)return;moved=true;}
+    e.preventDefault();
+    const now=performance.now(),dt=Math.max(8,now-lT);
+    el.scrollTop=clamp(st-dy);
+    v=(lY-y)/dt;lY=y;lT=now;
+  },{passive:false});
+  el.addEventListener("touchend",()=>{
+    if(!drag)return;drag=false;
+    if(moved&&Math.abs(v)>0.05){stop();raf=requestAnimationFrame(glide);}
+  });
+  el.addEventListener("touchcancel",()=>{drag=false;moved=false;stop();v=0;});
+  el.addEventListener("wheel",e=>{stop();e.preventDefault();el.scrollTop=clamp(el.scrollTop+e.deltaY);},{passive:false});
+  el.style.overflowX="hidden";
+  el.style.overflowY="hidden";
+  el.dataset.silentScroll="1";
+}
+[".viewport",".mipai-body"].forEach(sel=>enableSilentScroll(document.querySelector(sel)));
+
+pull();
+</script>
+</body>
+</html>
